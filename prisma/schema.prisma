@@ -1,0 +1,213 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ==================== AUTHENTICATION ====================
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  password      String
+  name          String
+  role          Role      @default(EDITOR)
+  avatar        String?
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+
+  @@map("users")
+}
+
+enum Role {
+  ADMIN
+  EDITOR
+}
+
+// ==================== CONTENT MANAGEMENT ====================
+
+model Page {
+  id          String    @id @default(cuid())
+  title       String
+  slug        String    @unique
+  description String?
+  isPublished Boolean   @default(false) @map("is_published")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  sections    Section[]
+  seo         SEO?
+
+  @@map("pages")
+}
+
+model Section {
+  id        String      @id @default(cuid())
+  pageId    String      @map("page_id")
+  type      SectionType
+  title     String?
+  subtitle  String?
+  content   String?     @db.Text
+  data      Json?       // Flexible JSON data for section-specific content
+  order     Int         @default(0)
+  isVisible Boolean     @default(true) @map("is_visible")
+  createdAt DateTime    @default(now()) @map("created_at")
+  updatedAt DateTime    @updatedAt @map("updated_at")
+
+  page      Page        @relation(fields: [pageId], references: [id], onDelete: Cascade)
+
+  @@map("sections")
+}
+
+enum SectionType {
+  HERO
+  ABOUT
+  SERVICES
+  PRODUCTS
+  GALLERY
+  TESTIMONIALS
+  CONTACT
+  CTA
+  FEATURES
+  TEAM
+  FAQ
+  CUSTOM
+}
+
+// ==================== PRODUCTS ====================
+
+model Category {
+  id          String    @id @default(cuid())
+  name        String
+  slug        String    @unique
+  description String?
+  image       String?
+  parentId    String?   @map("parent_id")
+  order       Int       @default(0)
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  parent      Category?  @relation("CategoryHierarchy", fields: [parentId], references: [id])
+  children    Category[] @relation("CategoryHierarchy")
+  products    Product[]
+
+  @@map("categories")
+}
+
+model Product {
+  id               String    @id @default(cuid())
+  name             String
+  slug             String    @unique
+  description      String?   @db.Text
+  shortDescription String?   @map("short_description")
+  categoryId       String    @map("category_id")
+  features         String[]  // Array of feature strings
+  specifications   Json?     // Key-value pairs for specs
+  isFeatured       Boolean   @default(false) @map("is_featured")
+  isPublished      Boolean   @default(false) @map("is_published")
+  order            Int       @default(0)
+  createdAt        DateTime  @default(now()) @map("created_at")
+  updatedAt        DateTime  @updatedAt @map("updated_at")
+
+  category         Category  @relation(fields: [categoryId], references: [id])
+  images           ProductImage[]
+
+  @@map("products")
+}
+
+model ProductImage {
+  id        String   @id @default(cuid())
+  productId String   @map("product_id")
+  url       String
+  alt       String?
+  isPrimary Boolean  @default(false) @map("is_primary")
+  order     Int      @default(0)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@map("product_images")
+}
+
+// ==================== MEDIA ====================
+
+model Media {
+  id        String    @id @default(cuid())
+  filename  String
+  url       String
+  type      MediaType @default(IMAGE)
+  size      Int       // File size in bytes
+  mimeType  String    @map("mime_type")
+  alt       String?
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  @@map("media")
+}
+
+enum MediaType {
+  IMAGE
+  VIDEO
+  DOCUMENT
+}
+
+// ==================== INQUIRIES ====================
+
+model Inquiry {
+  id        String        @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  subject   String?
+  message   String        @db.Text
+  status    InquiryStatus @default(NEW)
+  createdAt DateTime      @default(now()) @map("created_at")
+  updatedAt DateTime      @updatedAt @map("updated_at")
+
+  @@map("inquiries")
+}
+
+enum InquiryStatus {
+  NEW
+  READ
+  REPLIED
+  ARCHIVED
+}
+
+// ==================== SETTINGS ====================
+
+model Setting {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  value     Json
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("settings")
+}
+
+// ==================== SEO ====================
+
+model SEO {
+  id            String   @id @default(cuid())
+  pageId        String   @unique @map("page_id")
+  title         String?
+  description   String?
+  keywords      String[]
+  ogTitle       String?  @map("og_title")
+  ogDescription String?  @map("og_description")
+  ogImage       String?  @map("og_image")
+  canonicalUrl  String?  @map("canonical_url")
+  noIndex       Boolean  @default(false) @map("no_index")
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  page          Page     @relation(fields: [pageId], references: [id], onDelete: Cascade)
+
+  @@map("seo")
+}

@@ -1,0 +1,125 @@
+{
+  "hero": {
+    "headline": "CV. ADHI PERKASA ALUMINDO",
+    "tagline": "Your ultimate solution in Glass & Aluminium for home furnishing",
+    "subtext": "Kami bergerak di bidang desain perumahan dan penyediaan berbagai produk interior dan eksterior rumah mulai dari Garage Door, Sun Louvre, Folding Door, Aluminium Doors & Windows, dan banyak lagi.",
+    "ctaText": "Konsultasi Gratis",
+    "ctaHref": "#kontak"
+  },
+  "about": {
+    "title": "Tentang Kami",
+    "body": "CV. Adhi Perkasa Alumindo didirikan pada tahun 2013 sebagai perusahaan yang fokus pada pekerjaan aluminium, kaca, dan interior rumah. Kami melayani pembangunan rumah baru maupun renovasi dengan mengutamakan kualitas, ketepatan waktu, dan pelayanan yang profesional.",
+    "bullets": [
+      "Tim berpengalaman di bidang aluminium dan interior",
+      "Menggunakan material berkualitas dari brand terpercaya",
+      "Melayani proyek rumah tinggal, perumahan, hingga komersial"
+    ]
+  },
+  "advantages": [
+    {
+      "icon": "⚡",
+      "title": "Proses Cepat",
+      "description": "Proses survey, desain, hingga pemasangan dilakukan dengan terencana sehingga proyek selesai tepat waktu."
+    },
+    {
+      "icon": "⭐",
+      "title": "Produk Berkualitas",
+      "description": "Kami menggunakan material pilihan dari brand terpercaya agar hasil akhir rapi dan tahan lama."
+    },
+    {
+      "icon": "💰",
+      "title": "Harga Terjangkau",
+      "description": "Kami menawarkan harga yang kompetitif dengan kualitas pengerjaan yang maksimal."
+    }
+  ],
+  "brandsTitle": "Didukung produk dari merk terpercaya",
+  "productsIntro": "Semua produk kami dirancang untuk memberi sentuhan modern dan elegan pada hunian Anda.",
+  "productGroups": [
+    {
+      "id": "railing",
+      "title": "Railing",
+      "subtitle": "Minimalis Railing yang Simple, Elegant dan Berkualitas",
+      "image": "/images/stainless_railing.jpg",
+      "items": [
+        {
+          "name": "Stainless Railing",
+          "description": "Railing tangga dan balkon berbahan stainless steel dengan desain minimalis modern, kuat, dan mudah perawatan. Cocok untuk rumah tinggal maupun bangunan komersial.",
+          "image": "/images/stainless_railing.jpg"
+        },
+        {
+          "name": "Steel Railing",
+          "description": "Railing besi dengan kombinasi desain modern dan klasik. Dapat dicat sesuai warna fasad rumah sehingga tampilan rumah menjadi lebih serasi.",
+          "image": "/images/stainless_railing.jpg"
+        },
+        {
+          "name": "Wood Railing",
+          "description": "Railing dengan kombinasi kayu dan aluminium, memberikan kesan hangat dan mewah pada area tangga maupun balkon.",
+          "image": "/images/stainless_railing.jpg"
+        }
+      ]
+    },
+    {
+      "id": "aluminium-doors-windows",
+      "title": "Aluminium Doors & Windows",
+      "subtitle": "Pintu dan jendela aluminium berkualitas tinggi",
+      "image": "/images/stainless_railing.jpg",
+      "items": [
+        {
+          "name": "Folding Door",
+          "description": "Folding door aluminium yang dapat dibuka lebar, ideal untuk area yang menghubungkan ruang keluarga dengan taman atau teras.",
+          "image": "/images/stainless_railing.jpg"
+        },
+        {
+          "name": "Aluminium Window",
+          "description": "Jendela aluminium dengan sistem bukaan yang fleksibel, menggunakan kaca berkualitas untuk pencahayaan maksimal.",
+          "image": "/images/stainless_railing.jpg"
+        }
+      ]
+    },
+    {
+      "id": "garage-door",
+      "title": "Garage Door",
+      "subtitle": "Pintu garasi yang aman dan elegan",
+      "image": "/images/stainless_railing.jpg",
+      "items": [
+        {
+          "name": "Garage Door Series",
+          "description": "Pintu garasi berbahan aluminium dan baja ringan dengan finishing rapi, sistem buka-tutup yang halus, dan tampilan modern.",
+          "image": "/images/stainless_railing.jpg"
+        }
+      ]
+    },
+    {
+      "id": "sun-louvre",
+      "title": "Sun Louvre",
+      "subtitle": "Pengatur cahaya dan sirkulasi udara",
+      "image": "/images/stainless_railing.jpg",
+      "items": [
+        {
+          "name": "Sun Louvre",
+          "description": "Sistem kisi aluminium yang berfungsi mengatur intensitas cahaya dan sirkulasi udara, cocok untuk carport, teras, dan area servis.",
+          "image": "/images/stainless_railing.jpg"
+        }
+      ]
+    }
+  ],
+  "testimonials": [
+    {
+      "name": "Anton - Jakarta Utara",
+      "quote": "Sangat puas dengan produk dan servisnya. Proses survey sampai pemasangan rapih dan tepat waktu."
+    },
+    {
+      "name": "Bimo - Bekasi",
+      "quote": "Desain folding door dan sun louvre membuat rumah kami terlihat lebih modern dan nyaman."
+    }
+  ],
+  "contact": {
+    "title": "Hubungi Kami",
+    "company": "CV. Adhi Perkasa Alumindo",
+    "address": "Office : Taman Pasindangan Permai, Blok E-6 No.18, Indramayu",
+    "phone": "+62 812-3456-7890",
+    "email": "info@adhiperkasaalumindo.com",
+    "locationNote": "Melayani area Indramayu, Cirebon, dan sekitarnya.",
+    "year": 2025
+  }
+}
