@@ -5,6 +5,9 @@ import { prisma } from "@/lib/db";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
+// Disable static generation - products page must be dynamic to query database
+export const dynamic = 'force-dynamic';
+
 export const metadata: Metadata = {
   title: "Products | CV. Adhi Perkasa Alumindo",
   description: "Explore our range of quality aluminum products including garage doors, sun louvres, folding doors, and more.",

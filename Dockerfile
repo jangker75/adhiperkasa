@@ -3,28 +3,40 @@ FROM node:20-slim AS builder
 
 WORKDIR /app
 
+# Install OpenSSL for Prisma (required for querying during build)
+RUN apt-get update && apt-get install -y --no-install-recommends openssl && \
+    rm -rf /var/lib/apt/lists/* /var/cache/apt/* && \
+    apt-get clean
+
 # Copy package files
 COPY package.json package-lock.json ./
 
-# Install dependencies
-RUN npm ci --only=production && npm cache clean --force
+# Install all dependencies (including devDependencies for build)
+RUN npm ci
+
+# Copy source code first (including prisma schema)
+COPY . .
 
 # Generate Prisma client
 RUN npx prisma generate
 
-# Copy source code
-COPY . .
-
 # Build Next.js application
+# Skip database validation for static build (database not needed during build)
+ENV SKIP_ENV_VALIDATION=true
+ENV NEXTAUTH_SECRET=build-time-secret
+ENV NEXTAUTH_URL=http://localhost:3000
+ENV DATABASE_URL=postgresql://dummy:dummy@dummy:5432/dummy
+
 RUN npm run build
+
 
 # Production stage - Node.js slim
 FROM node:20-slim
 
 WORKDIR /app
 
-# Install dumb-init for signal handling
-RUN apt-get update && apt-get install -y --no-install-recommends dumb-init && \
+# Install dumb-init for signal handling + OpenSSL for Prisma runtime
+RUN apt-get update && apt-get install -y --no-install-recommends dumb-init openssl && \
     rm -rf /var/lib/apt/lists/* /var/cache/apt/* && \
     apt-get clean
 

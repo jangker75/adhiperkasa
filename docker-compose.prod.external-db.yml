@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  # Next.js Application (tanpa PostgreSQL - gunakan external DB di server terpisah)
+  web:
+    image: adhiperkasa:latest
+    container_name: adhiperkasa-web-prod
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      # DATABASE_URL HARUS point ke PostgreSQL server terpisah
+      # Format: postgresql://user:password@host:port/database
+      # Contoh: postgresql://postgres:secretpass@db.example.com:5432/adhiperkasa
+      DATABASE_URL: ${DATABASE_URL}
+      NEXTAUTH_SECRET: ${NEXTAUTH_SECRET}
+      NEXTAUTH_URL: ${NEXTAUTH_URL:-https://adhiperkasa.com}
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-https://adhiperkasa.com}
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    volumes:
+      - ./public:/app/public
+      - ./uploads:/app/public/uploads
+    networks:
+      - adhiperkasa-network
+
+  # Nginx Reverse Proxy (Optional)
+  nginx:
+    image: nginx:alpine
+    container_name: adhiperkasa-nginx
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./certs:/etc/nginx/certs:ro
+    depends_on:
+      - web
+    networks:
+      - adhiperkasa-network
+
+networks:
+  adhiperkasa-network:
+    driver: bridge
