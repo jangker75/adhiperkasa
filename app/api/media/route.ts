@@ -97,7 +97,12 @@ export async function POST(request: NextRequest) {
     }
 
     // Create uploads directory if it doesn't exist
-    const uploadsDir = join(process.cwd(), "public", "uploads");
+    // Use /app/public/uploads for Docker compatibility (production)
+    // In development, fallback to process.cwd()
+    const uploadsDir = process.env.NODE_ENV === "production" 
+      ? "/app/public/uploads"
+      : join(process.cwd(), "public", "uploads");
+    
     await mkdir(uploadsDir, { recursive: true });
 
     // Save file

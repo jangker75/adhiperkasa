@@ -57,6 +57,9 @@ COPY --from=builder /app/.next/standalone ./
 COPY --from=builder /app/.next/static ./.next/static
 COPY --from=builder /app/public ./public
 
+# Create uploads directory and ensure it's writable
+RUN mkdir -p /app/public/uploads && chmod 755 /app/public/uploads
+
 # Create non-root user for security
 RUN useradd -m -u 1001 nextjs && chown -R nextjs:nextjs /app
 
